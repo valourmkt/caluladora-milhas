@@ -3,326 +3,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora de Milhas</title>
+  <title>Valour Gestão de Milhas</title>
   <style>
-    /* Base styling */
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 0;
-      background-color: #ffffff;
-      color: #333333;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #0d1117;
+      color: #e5e5e5;
+      line-height: 1.5;
     }
-
-    header {
-      background-color: #0c8c3e; /* deep green for contrast */
-      color: #ffffff;
-      padding: 20px;
-      text-align: center;
+    h1, h2 {
+      margin-top: 0;
+      color: #f0f6fc;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-
-    main {
+    .container {
       max-width: 800px;
-      margin: 20px auto;
-      padding: 20px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    .card {
+      background-color: #161b22;
       border-radius: 8px;
-      background-color: #f7fdf9; /* very light green tint */
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
+    label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 0.5rem;
       font-weight: bold;
     }
-
-    .form-group input[type="number"],
-    .form-group select {
+    input[type="number"], select {
       width: 100%;
-      padding: 8px;
-      box-sizing: border-box;
-      border: 1px solid #cccccc;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #30363d;
       border-radius: 4px;
+      background-color: #0d1117;
+      color: #f0f6fc;
     }
-
-    .radio-group {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
-
-    .radio-group label {
-      font-weight: normal;
-    }
-
     button {
-      background-color: #0c8c3e;
-      color: #ffffff;
+      background-color: #1f6feb;
+      color: #fff;
       border: none;
-      padding: 10px 20px;
-      font-size: 16px;
+      padding: 0.75rem 1.5rem;
       border-radius: 4px;
+      font-size: 1rem;
       cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
     }
-
     button:hover {
-      background-color: #0a6c30;
+      background-color: #388bfd;
     }
-
-    #result {
-      margin-top: 20px;
-      padding: 20px;
-      border: 2px solid #0c8c3e;
-      border-radius: 8px;
-      background-color: #ffffff;
+    .results {
+      display: none;
     }
-
-    #result h2 {
-      margin-top: 0;
-      color: #0c8c3e;
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .result-item span:last-child {
+      font-weight: bold;
     }
-
-    th, td {
-      border: 1px solid #e0e0e0;
-      padding: 8px;
-      text-align: left;
+    .final-impact {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border-radius: 6px;
+      background-color: #1f2937;
+      text-align: center;
     }
-
-    th {
-      background-color: #e8f5e9;
-      color: #0c8c3e;
+    .final-impact p {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
     }
-
-    .footnote {
-      font-size: 12px;
-      color: #555555;
-      margin-top: 10px;
+    .final-impact .big-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #58a6ff;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Calculadora de Milhas e Lucros</h1>
-  </header>
-  <main>
-    <p>Responda às perguntas abaixo e informe seus gastos para estimar quanto você pode lucrar otimizando suas milhas.</p>
-    <form id="calculatorForm">
-      <!-- Perguntas de diagnóstico -->
-      <div class="form-group">
-        <label>Você tem familiaridade com milhas?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q1" value="1" checked> Sim</label>
-          <label><input type="radio" name="q1" value="0"> Não</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Você já fez dinheiro com milhas?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q2" value="1" checked> Sim</label>
-          <label><input type="radio" name="q2" value="0"> Não</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Você conhece programas de pontos a fundo?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q3" value="1" checked> Sim</label>
-          <label><input type="radio" name="q3" value="0"> Não</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Você viaja mais que duas vezes de avião por ano?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q4" value="1" checked> Sim</label>
-          <label><input type="radio" name="q4" value="0"> Não</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Você sabe a regra de milha do seu cartão?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q5" value="1" checked> Sim</label>
-          <label><input type="radio" name="q5" value="0"> Não</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Você é empresário ou profissional liberal?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q6" value="1" checked> Sim</label>
-          <label><input type="radio" name="q6" value="0"> Não</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Você usa o cartão de crédito de sua empresa?</label>
-        <div class="radio-group">
-          <label><input type="radio" name="q7" value="1" checked> Sim</label>
-          <label><input type="radio" name="q7" value="0"> Não</label>
-        </div>
-      </div>
+  <div class="container">
+    <h1>Diagnóstico de Milhas</h1>
+    <p>Descubra quanto dinheiro você deixa de gerar com seus gastos atuais.</p>
 
-      <!-- Gastos e parâmetros -->
-      <div class="form-group">
-        <label for="gastosPF">Gastos Mensais (Pessoa Física) - R$</label>
-        <input type="number" id="gastosPF" name="gastosPF" value="40000" min="0" step="0.01" required>
+    <!-- Etapa 1: Anamnese -->
+    <div class="card" id="step1">
+      <h2>Etapa 1: Anamnese</h2>
+      <p>Responda algumas perguntas rápidas (não impacta o cálculo).</p>
+      <div>
+        <label><input type="checkbox" name="q1"> Você tem familiaridade com milhas?</label>
+        <label><input type="checkbox" name="q2"> Já fez dinheiro com milhas?</label>
+        <label><input type="checkbox" name="q3"> Conhece programas de pontos a fundo?</label>
+        <label><input type="checkbox" name="q4"> Viaja mais de duas vezes ao ano?</label>
+        <label><input type="checkbox" name="q5"> Sabe a regra de milha do seu cartão?</label>
+        <label><input type="checkbox" name="q6"> É empresário ou profissional liberal?</label>
+        <label><input type="checkbox" name="q7"> Usa o cartão de crédito da empresa?</label>
       </div>
-      <div class="form-group">
-        <label for="gastosPJ">Gastos Mensais (Pessoa Jurídica) - R$</label>
-        <input type="number" id="gastosPJ" name="gastosPJ" value="0" min="0" step="0.01">
-      </div>
-      <div class="form-group">
-        <label for="pclubes">Percentual de compra em clubes (0 a 1)</label>
-        <input type="number" id="pclubes" name="pclubes" value="0.15" min="0" max="1" step="0.01">
-      </div>
-      <div class="form-group">
-        <label for="desconto">Desconto para pagamento de boletos (0 a 1)</label>
-        <input type="number" id="desconto" name="desconto" value="0.05" min="0" max="1" step="0.001">
-      </div>
-      <div class="form-group">
-        <label for="taxaSistema">Taxa do sistema de pagamento (0 a 1)</label>
-        <input type="number" id="taxaSistema" name="taxaSistema" value="0.029" min="0" max="1" step="0.001">
-      </div>
-      <div class="form-group">
-        <label for="numCpf">Número de CPFs para fabricação de milhas</label>
-        <input type="number" id="numCpf" name="numCpf" value="3" min="1" step="1">
-      </div>
-      <div class="form-group">
-        <label for="investMensal">Investimento Mensal por CPF - R$</label>
-        <input type="number" id="investMensal" name="investMensal" value="759" min="0" step="0.01">
-      </div>
-
-      <button type="button" onclick="calcular()">Calcular</button>
-    </form>
-
-    <div id="result" style="display:none;">
-      <h2>Resultados</h2>
-      <table id="resultTable">
-        <thead>
-          <tr>
-            <th>Categoria</th>
-            <th>Valor</th>
-          </tr>
-        </thead>
-        <tbody>
-        </tbody>
-      </table>
-      <p class="footnote">
-        Os cálculos são baseados em estimativas derivadas de dados médios de mercado e de parâmetros fixados.
-        A combinação de cores verde e branco foi escolhida por oferecer bom contraste e acessibilidade, conforme recomendações de design web【155741771307447†L309-L312】.
-      </p>
     </div>
-  </main>
+
+    <!-- Etapa 2: Dados financeiros -->
+    <div class="card" id="step2">
+      <h2>Etapa 2: Seus Gastos</h2>
+      <label for="pf">Gastos mensais (Pessoa Física)</label>
+      <input type="number" id="pf" placeholder="Ex.: 40000" step="0.01" min="0">
+      <label for="pj">Gastos mensais (Pessoa Jurídica)</label>
+      <input type="number" id="pj" placeholder="Ex.: 0" step="0.01" min="0">
+      <label for="months">Meses</label>
+      <input type="number" id="months" value="12" min="1">
+      <label for="dolar">Cotação do dólar</label>
+      <input type="number" id="dolar" value="5.30" step="0.01" min="0">
+      <label for="cia">Cia. Aérea</label>
+      <select id="cia">
+        <option value="AZUL">Azul</option>
+        <option value="GOL">GOL</option>
+        <option value="LATAN" selected>LATAM</option>
+      </select>
+      <!-- Avançado: quantidade de CPFs (default 3) -->
+      <details>
+        <summary>Ajustes avançados (opcional)</summary>
+        <label for="cpfQty">Quantidade de CPFs para fabricação</label>
+        <input type="number" id="cpfQty" value="3" min="1">
+      </details>
+      <button id="calculate">Calcular</button>
+    </div>
+
+    <!-- Resultados -->
+    <div class="card results" id="results">
+      <h2>Resultados</h2>
+      <div class="result-item"><span>Rendimentos</span><span id="rendimentos"></span></div>
+      <div class="result-item"><span>Calculadora de Compras</span><span id="calcCompras"></span></div>
+      <div class="result-item"><span>Ganho com Fabricação de Milhas</span><span id="ganhoFabricacao"></span></div>
+      <div class="result-item"><span>Milhas Geradas com a Fabricação</span><span id="milhasGeradas"></span></div>
+      <div class="result-item"><span>Descontos em Compra</span><span id="descontosCompra"></span></div>
+      <div class="result-item"><span>Milhas com Boleto</span><span id="milhasBoleto"></span></div>
+      <div class="final-impact">
+        <p>Com o seu perfil atual, você está deixando de gerar pelo menos:</p>
+        <p class="big-number" id="lucroGestao"></p>
+        <p>Esse valor não exige que você gaste mais ou trabalhe mais. Ele existe apenas porque hoje suas decisões não estão estruturadas.</p>
+      </div>
+    </div>
+  </div>
 
   <script>
-    function calcular() {
-      // Obter valores do formulário
-      const gastosPF = parseFloat(document.getElementById('gastosPF').value) || 0;
-      const gastosPJ = parseFloat(document.getElementById('gastosPJ').value) || 0;
-      const pClubes = parseFloat(document.getElementById('pclubes').value) || 0;
-      const desconto = parseFloat(document.getElementById('desconto').value) || 0;
-      const taxaSistema = parseFloat(document.getElementById('taxaSistema').value) || 0;
-      const numCpf = parseInt(document.getElementById('numCpf').value) || 0;
-      const investMensal = parseFloat(document.getElementById('investMensal').value) || 0;
+    // Parâmetros fixos
+    const params = {
+      fatorCartaoPF_atual: 1,
+      fatorCartaoPF_gestao: 4,
+      fatorCartaoPJ_atual: 1,
+      fatorCartaoPJ_gestao: 1.5,
+      aceleracaoGlobal: 0.30,
+      variacaoPassagens: 0.30,
+      melhoriaCartoes: 0.10,
+      precoMilheiroRendimentos: {
+        AZUL: 16,
+        GOL: 16,
+        LATAN: 25
+      },
+      // compras via clubes
+      percentualCompraClubes: 0.15,
+      fatoresClubes: [3, 4, 5, 6, 10],
+      percentuaisClubes: [0.30, 0.20, 0.20, 0.20, 0.10],
+      precoMilheiroCompras: {
+        AZUL: 16,
+        GOL: 16,
+        LATAN: 25
+      },
+      // boleto
+      percentualConvertidoBoleto: 0.15,
+      descontoFornecedor: 0.05,
+      taxaParceiroBancario: 0.029,
+      fatorMilhasBoleto: 4,
+      cotacaoDolarBoletoFixa: 5.30,
+      precoMilheiroBoleto: {
+        AZUL: 16,
+        GOL: 16,
+        LATAN: 28
+      },
+      // fabricação de milhas
+      investimentoMensalPorCpf: 759,
+      milhasAnoPorCpf: 361000,
+      aceleracaoFabricacao: 0.30,
+      precoMilheiroVendaFabricacao: 26,
+      cotacaoDolarFabricacaoFixa: 5.30,
+      fatorCartaoFabricacao: 4,
+      precoMilheiroExtraFabricacao: 25
+    };
 
-      // Pontos de diagnóstico
-      const qs = ['q1','q2','q3','q4','q5','q6','q7'];
-      let preAvaliacao = 0;
-      qs.forEach(q => {
-        const radios = document.getElementsByName(q);
-        radios.forEach(r => {
-          if (r.checked) preAvaliacao += parseInt(r.value);
-        });
-      });
-
-      // Anualizar gastos
-      const annualPF = gastosPF * 12;
-      const annualPJ = gastosPJ * 12;
-
-      // Calcular score (simplificado): soma das respostas + milhares gastos
-      const score = preAvaliacao + (gastosPF / 1000) + (gastosPJ / 1000);
-
-      // Cálculos baseados em proporções da planilha original
-      // Rendimentos: 3.5075% do gasto anual PF
-      const gainRendimentos = 0.035075472 * annualPF;
-      // Compras: 2.38875% do gasto anual PF
-      const gainCompras = 0.0238875 * annualPF;
-      // Descontos de boleto: percentual clubes * (desconto - taxa) * anual PF
-      const gainDescontos = pClubes * (desconto - taxaSistema) * annualPF;
-      // Milhas geradas no pagamento de boletos: ~0.3915% do gasto anual PF
-      const gainMilhasBoleto = 0.0039147083 * annualPF;
-      // Ganho com fabricação de milhas: 33.9679% do investimento anual
-      const investimentoAnual = numCpf * investMensal * 12;
-      const gainFabricaMilhas = 0.3396794027 * investimentoAnual;
-      // Milhas geradas com a fabricação (não monetário) – 2.45303% do investimento anual
-      const milhasFabrica = 0.02453029752 * investimentoAnual;
-
-      // Lucro total de gestão
-      const lucroGestao = gainRendimentos + gainCompras + gainDescontos + gainMilhasBoleto + gainFabricaMilhas + milhasFabrica;
-
-      // Co-investimento (marketing) – baseado em parâmetros fixos
-      const investimentoMarketingMensal = 5000; // R$
-      const cpl = 10; // custo por lead
-      const conversao = 0.35; // 35% de conversão
-      const ticketMedio = 500; // ticket médio
-      const meses = 12;
-      const margem = 0.5;
-      const margemCo = 0.1;
-
-      const leadsMes = investimentoMarketingMensal / cpl;
-      const vendasMes = leadsMes * conversao;
-      const faturamentoAnual = vendasMes * ticketMedio * meses;
-      const ganhoCoInvest = (margem - margemCo) * faturamentoAnual;
-
-      const totalComInvest = lucroGestao + ganhoCoInvest;
-
-      // Construir tabela de resultados
-      const results = [
-        { nome: 'Pré-avaliação', valor: preAvaliacao.toFixed(0) },
-        { nome: 'Score', valor: score.toFixed(2) },
-        { nome: 'Rendimentos (R$)', valor: gainRendimentos.toFixed(2) },
-        { nome: 'Ganho com Compras (R$)', valor: gainCompras.toFixed(2) },
-        { nome: 'Descontos em Boleto (R$)', valor: gainDescontos.toFixed(2) },
-        { nome: 'Milhas com Boleto (R$)', valor: gainMilhasBoleto.toFixed(2) },
-        { nome: 'Ganho com Fabricação de Milhas (R$)', valor: gainFabricaMilhas.toFixed(2) },
-        { nome: 'Milhas geradas na Fabricação', valor: milhasFabrica.toFixed(2) },
-        { nome: 'Lucro Gestão (R$)', valor: lucroGestao.toFixed(2) },
-        { nome: 'Faturamento Anual Co-Investimento (R$)', valor: faturamentoAnual.toFixed(2) },
-        { nome: 'Ganho Co-Investimento (R$)', valor: ganhoCoInvest.toFixed(2) },
-        { nome: 'Total Geral com Co-Investimento (R$)', valor: totalComInvest.toFixed(2) }
-      ];
-
-      const tbody = document.querySelector('#resultTable tbody');
-      tbody.innerHTML = '';
-      results.forEach(item => {
-        const tr = document.createElement('tr');
-        const td1 = document.createElement('td');
-        td1.textContent = item.nome;
-        const td2 = document.createElement('td');
-        // Format numbers with thousands separator if they are numbers
-        if (!isNaN(item.valor)) {
-          const number = parseFloat(item.valor);
-          td2.textContent = number.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        } else {
-          td2.textContent = item.valor;
-        }
-        tr.appendChild(td1);
-        tr.appendChild(td2);
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById('result').style.display = 'block';
+    function formatCurrency(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
+
+    document.getElementById('calculate').addEventListener('click', () => {
+      const gastosPF = parseFloat(document.getElementById('pf').value) || 0;
+      const gastosPJ = parseFloat(document.getElementById('pj').value) || 0;
+      const meses = parseInt(document.getElementById('months').value) || 12;
+      const cotacao = parseFloat(document.getElementById('dolar').value) || 5.30;
+      const cia = document.getElementById('cia').value;
+      const qtdCpfs = parseInt(document.getElementById('cpfQty').value) || 3;
+
+      // Rendimentos
+      const gastoAnualPF_R = gastosPF * meses;
+      const gastoAnualPJ_R = gastosPJ * meses;
+      const gastoAnualPF_USD = cotacao !== 0 ? gastoAnualPF_R / cotacao : 0;
+      const gastoAnualPJ_USD = cotacao !== 0 ? gastoAnualPJ_R / cotacao : 0;
+      const milhasPF_semGestao = gastoAnualPF_USD * params.fatorCartaoPF_atual;
+      const milhasPJ_semGestao = gastoAnualPJ_USD * params.fatorCartaoPJ_atual;
+      const totalMilhas_semGestao = milhasPF_semGestao + milhasPJ_semGestao;
+      const milhasPF_comGestao = gastoAnualPF_USD * params.fatorCartaoPF_gestao;
+      const milhasPJ_comGestao = gastoAnualPJ_USD * params.fatorCartaoPJ_gestao;
+      const milhasPF_comGestao_acel = milhasPF_comGestao * (1 + params.aceleracaoGlobal);
+      const milhasPJ_comGestao_acel = milhasPJ_comGestao * (1 + params.aceleracaoGlobal);
+      const totalMilhas_comGestao = milhasPF_comGestao_acel + milhasPJ_comGestao_acel;
+      const precoMilheiro_R = params.precoMilheiroRendimentos[cia];
+      const valorR_semGestao = (totalMilhas_semGestao / 1000) * precoMilheiro_R;
+      const valorR_comGestao = (totalMilhas_comGestao / 1000) * precoMilheiro_R;
+      const disponibilidadePassagens = valorR_comGestao * (1 + params.variacaoPassagens);
+      const rendimentos = disponibilidadePassagens * (1 + params.melhoriaCartoes);
+
+      // Calculadora de compras
+      const totalGastosAnuais = gastoAnualPF_R + gastoAnualPJ_R;
+      const valorComprasClubes_R = totalGastosAnuais * params.percentualCompraClubes;
+      let milhasFabricadasClubes = 0;
+      for (let i = 0; i < params.fatoresClubes.length; i++) {
+        const valorAlocado = valorComprasClubes_R * params.percentuaisClubes[i];
+        milhasFabricadasClubes += valorAlocado * params.fatoresClubes[i];
+      }
+      const milhasFabricadasClubes_acel = milhasFabricadasClubes * (1 + params.aceleracaoGlobal);
+      const precoMilheiro_C = params.precoMilheiroCompras[cia];
+      const calculadoraDeCompras = (milhasFabricadasClubes_acel / 1000) * precoMilheiro_C;
+
+      // Descontos em compra (boleto)
+      const comprasConvertidas_R = totalGastosAnuais * params.percentualConvertidoBoleto;
+      const economiaBruta_R = comprasConvertidas_R * params.descontoFornecedor;
+      const custoParceiro_R = comprasConvertidas_R * params.taxaParceiroBancario;
+      const descontosEmCompra = economiaBruta_R - custoParceiro_R;
+
+      // Milhas com boleto
+      const baseNoCartao_R = comprasConvertidas_R - economiaBruta_R;
+      const baseNoCartao_USD = params.cotacaoDolarBoletoFixa !== 0 ? baseNoCartao_R / params.cotacaoDolarBoletoFixa : 0;
+      const milhasBoleto = baseNoCartao_USD * params.fatorMilhasBoleto;
+      const milhasBoleto_acel = milhasBoleto * (1 + params.aceleracaoGlobal);
+      const precoMilheiro_B = params.precoMilheiroBoleto[cia];
+      const milhasComBoleto = (milhasBoleto_acel / 1000) * precoMilheiro_B;
+
+      // Ganho com fabricação de milhas
+      const investimentoMensalTotal_R = qtdCpfs * params.investimentoMensalPorCpf;
+      const investimentoAnualTotal_R = investimentoMensalTotal_R * 12;
+      const milhasBaseFabricacao = params.milhasAnoPorCpf * qtdCpfs;
+      const milhasFabricacao_acel = milhasBaseFabricacao * (1 + params.aceleracaoFabricacao);
+      const receitaVendaFabricacao_R = (milhasFabricacao_acel / 1000) * params.precoMilheiroVendaFabricacao;
+      const ganhoComFabricacaoDeMilhas = receitaVendaFabricacao_R - investimentoAnualTotal_R;
+
+      // Milhas geradas com a fabricação (extra)
+      const investimentoAnual_USD = params.cotacaoDolarFabricacaoFixa !== 0 ? investimentoAnualTotal_R / params.cotacaoDolarFabricacaoFixa : 0;
+      const milhasDoPagamento = investimentoAnual_USD * params.fatorCartaoFabricacao;
+      const milhasDoPagamento_acel = milhasDoPagamento * (1 + params.aceleracaoFabricacao);
+      const milhasGeradasComAFabricacao = (milhasDoPagamento_acel / 1000) * params.precoMilheiroExtraFabricacao;
+
+      // Lucro gestão
+      const lucroGestao = rendimentos + calculadoraDeCompras + ganhoComFabricacaoDeMilhas + milhasGeradasComAFabricacao + descontosEmCompra + milhasComBoleto;
+
+      // Atualizar UI
+      document.getElementById('rendimentos').textContent = formatCurrency(rendimentos);
+      document.getElementById('calcCompras').textContent = formatCurrency(calculadoraDeCompras);
+      document.getElementById('ganhoFabricacao').textContent = formatCurrency(ganhoComFabricacaoDeMilhas);
+      document.getElementById('milhasGeradas').textContent = formatCurrency(milhasGeradasComAFabricacao);
+      document.getElementById('descontosCompra').textContent = formatCurrency(descontosEmCompra);
+      document.getElementById('milhasBoleto').textContent = formatCurrency(milhasComBoleto);
+      document.getElementById('lucroGestao').textContent = formatCurrency(lucroGestao);
+
+      document.getElementById('results').style.display = 'block';
+      // Scroll to results for better UX
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+    });
   </script>
 </body>
 </html>
